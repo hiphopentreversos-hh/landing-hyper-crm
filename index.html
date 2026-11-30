@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Título y descripción fijos para buscadores y vistas previas de links
+       (no ejecutan JS). main.js los reemplaza según el idioma elegido.
+       Al publicar la versión final en inglés, pasarlos a inglés. -->
+  <title>Hyper CRM | Todas tus conversaciones con clientes en una sola bandeja</title>
+  <meta name="description" content="CRM con agentes de IA: responde WhatsApp, Instagram, Messenger, TikTok y correo desde una sola bandeja, califica leads 24/7 y pasa a tu equipo los compradores listos.">
+  <meta name="theme-color" content="#050A30">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hyper CRM">
+  <meta property="og:title" content="Hyper CRM | Todas tus conversaciones con clientes en una sola bandeja">
+  <meta property="og:description" content="CRM con agentes de IA: responde WhatsApp, Instagram, Messenger, TikTok y correo desde una sola bandeja, califica leads 24/7 y pasa a tu equipo los compradores listos.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="assets/img/logo-hm-white.png">
+  <link rel="preload" href="assets/fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Oculta los bloques .reveal antes del primer pintado (evita parpadeo).
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("js-reveal");
+    }
+  </script>
+</head>
+<body>
+
+<!-- Íconos (Lucide, outline) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></symbol>
+    <symbol id="i-userx" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5"/><path d="m22 8-5 5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+    <symbol id="i-kanban" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  </defs>
+</svg>
+
+<!-- Navegación -->
+<header class="nav" id="top">
+  <div class="container nav__inner">
+    <a href="#top" class="brand">
+      <img src="assets/img/logo-hm-white.png" alt="" width="40" height="40">
+      <span class="brand__name" data-product></span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#tour" data-i18n="nav.product"></a>
+      <a href="#features" data-i18n="nav.features"></a>
+      <a href="#journey" data-i18n="nav.journey"></a>
+      <a href="#planes" data-i18n="nav.plans"></a>
+      <a href="#" class="nav__login" data-cta="login" data-i18n="nav.login" hidden></a>
+      <a href="#" class="btn btn--sm btn--primary" data-cta="demo" data-i18n="nav.demo"></a>
+      <a href="#" class="btn btn--sm btn--primary" data-cta="signup" data-i18n="nav.signup" hidden></a>
+    </nav>
+    <div class="nav__right">
+      <div class="lang" role="group" data-i18n-aria="nav.lang">
+        <svg class="ic ic--sm"><use href="#i-globe"/></svg>
+        <button type="button" class="lang__btn" data-lang="es">ES</button>
+        <button type="button" class="lang__btn" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" data-i18n-aria="nav.menu">
+        <svg class="ic"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1–3. Hero centrado + anuncio + producto con recorrido interactivo -->
+<section class="hero" id="tour">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero__copy reveal">
+      <a href="#features" class="pill">
+        <span class="badge badge--blue" data-i18n="announce.badge"></span>
+        <span data-i18n="announce.text"></span>
+        <svg class="ic ic--sm"><use href="#i-arrow"/></svg>
+      </a>
+      <h1 data-i18n="hero.title"></h1>
+      <p class="lead" data-i18n="hero.sub"></p>
+      <div class="cta-row cta-row--center">
+        <a href="#" class="btn btn--primary" data-cta="demo"><span data-i18n="hero.cta1"></span> <svg class="ic ic--sm"><use href="#i-arrow"/></svg></a>
+        <a href="#" class="btn btn--primary" data-cta="signup" data-i18n="hero.signup" hidden></a>
+        <a href="#features" class="btn btn--ghost js-nosignup" data-i18n="hero.cta2"></a>
+      </div>
+      <p class="hero__note"><svg class="ic ic--sm"><use href="#i-check"/></svg> <span data-i18n="hero.note"></span></p>
+    </div>
+
+    <div class="tour reveal">
+      <div class="tour__head">
+        <p class="tour__title"><svg class="ic ic--sm"><use href="#i-sparkles"/></svg> <span data-i18n="tour.title"></span></p>
+        <div class="tour__tabs" role="tablist" data-i18n-aria="tour.title">
+          <button type="button" role="tab" class="tour__tab is-active" aria-selected="true" aria-controls="panel-inbox" id="tab-inbox"><svg class="ic ic--sm"><use href="#i-msg"/></svg><span data-i18n="tour.t1"></span></button>
+          <button type="button" role="tab" class="tour__tab" aria-selected="false" aria-controls="panel-agent" id="tab-agent" tabindex="-1"><svg class="ic ic--sm"><use href="#i-bot"/></svg><span data-i18n="tour.t2"></span></button>
+          <button type="button" role="tab" class="tour__tab" aria-selected="false" aria-controls="panel-pipe" id="tab-pipe" tabindex="-1"><svg class="ic ic--sm"><use href="#i-kanban"/></svg><span data-i18n="tour.t3"></span></button>
+          <button type="button" role="tab" class="tour__tab" aria-selected="false" aria-controls="panel-rep" id="tab-rep" tabindex="-1"><svg class="ic ic--sm"><use href="#i-chart"/></svg><span data-i18n="tour.t4"></span></button>
+        </div>
+      </div>
+
+      <div class="app app--hero">
+        <div class="app__bar"><i></i><i></i><i></i><span data-product></span></div>
+
+        <!-- Bandeja -->
+        <div class="tour__panel is-active" role="tabpanel" id="panel-inbox" aria-labelledby="tab-inbox">
+          <p class="tour__caption" data-i18n="tour.c1"></p>
+          <div class="app__body--inbox" aria-hidden="true">
+            <aside class="inbox">
+              <div class="inbox__search"><svg class="ic ic--sm"><use href="#i-search"/></svg><span data-i18n="mock.search"></span></div>
+              <div class="inbox__tabs"><b data-i18n="mock.all"></b><span data-i18n="mock.mine"></span><span data-i18n="mock.unassigned"></span></div>
+              <div class="convo is-active"><span class="avatar">MG</span><div><strong data-i18n="mock.c1.name"></strong><small data-i18n="mock.c1.msg"></small></div><span class="ch ch--wa"></span><em data-i18n="mock.now"></em></div>
+              <div class="convo"><span class="avatar">DR</span><div><strong data-i18n="mock.c2.name"></strong><small data-i18n="mock.c2.msg"></small></div><span class="ch ch--ig"></span><em data-i18n="mock.min"></em></div>
+              <div class="convo"><span class="avatar">SL</span><div><strong data-i18n="mock.c3.name"></strong><small data-i18n="mock.c3.msg"></small></div><span class="ch ch--fb"></span><em data-i18n="mock.hour"></em></div>
+              <div class="convo"><span class="avatar">AP</span><div><strong data-i18n="mock.c4.name"></strong><small data-i18n="mock.c4.msg"></small></div><span class="ch ch--tt"></span><em data-i18n="mock.hour"></em></div>
+            </aside>
+            <div class="chat">
+              <div class="chat__head">
+                <span class="avatar">MG</span><strong data-i18n="mock.c1.name"></strong>
+                <span class="tag tag--hot" data-i18n="mock.hot"></span>
+              </div>
+              <div class="chat__msgs">
+                <p class="bubble bubble--in" data-i18n="mock.chat.u1"></p>
+                <p class="bubble bubble--ai"><b><svg class="ic ic--xs"><use href="#i-bot"/></svg> <span data-i18n="mock.ai"></span></b><span data-i18n="mock.chat.a1"></span></p>
+                <p class="bubble bubble--in" data-i18n="mock.chat.u2"></p>
+                <p class="bubble bubble--ai"><b><svg class="ic ic--xs"><use href="#i-bot"/></svg> <span data-i18n="mock.ai"></span></b><span data-i18n="mock.chat.a2"></span></p>
+                <p class="chat__sys" data-i18n="mock.assigned"></p>
+              </div>
+              <div class="chat__input"><span data-i18n="mock.input"></span><svg class="ic ic--sm"><use href="#i-send"/></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Agente IA -->
+        <div class="tour__panel" role="tabpanel" id="panel-agent" aria-labelledby="tab-agent" hidden>
+          <p class="tour__caption" data-i18n="tour.c2"></p>
+          <div class="agent" aria-hidden="true">
+            <div class="agent__head">
+              <span class="agent__icon"><svg class="ic"><use href="#i-bot"/></svg></span>
+              <strong data-i18n="agent.name"></strong>
+              <span class="tag tag--live" data-i18n="agent.status"></span>
+            </div>
+            <div class="agent__grid">
+              <div class="agent__block">
+                <h4 data-i18n="agent.goal"></h4>
+                <p data-i18n="agent.goal.v"></p>
+                <h4 data-i18n="agent.q"></h4>
+                <ol>
+                  <li data-i18n="agent.q1"></li>
+                  <li data-i18n="agent.q2"></li>
+                  <li data-i18n="agent.q3"></li>
+                </ol>
+              </div>
+              <div class="agent__block">
+                <h4 data-i18n="agent.handoff"></h4>
+                <ul class="checks">
+                  <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="agent.h1"></span></li>
+                  <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="agent.h2"></span></li>
+                </ul>
+                <h4 data-i18n="agent.knowledge"></h4>
+                <ul class="files">
+                  <li><svg class="ic ic--xs"><use href="#i-file"/></svg><span data-i18n="agent.k1"></span></li>
+                  <li><svg class="ic ic--xs"><use href="#i-file"/></svg><span data-i18n="agent.k2"></span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embudo -->
+        <div class="tour__panel" role="tabpanel" id="panel-pipe" aria-labelledby="tab-pipe" hidden>
+          <p class="tour__caption" data-i18n="tour.c3"></p>
+          <div class="pipe" aria-hidden="true">
+            <div class="pipe__col"><h4><span data-i18n="pipe.new"></span> <em>3</em></h4>
+              <div class="card-mini"><span class="ch ch--ig"></span><strong data-i18n="mock.c2.name"></strong></div>
+              <div class="card-mini"><span class="ch ch--tt"></span><strong data-i18n="mock.c4.name"></strong></div>
+              <div class="card-mini"><span class="ch ch--wa"></span><strong>Luis M.</strong></div>
+            </div>
+            <div class="pipe__col pipe__col--hot"><h4><span data-i18n="pipe.hot"></span> <em>2</em></h4>
+              <div class="card-mini is-lifted"><span class="ch ch--wa"></span><strong data-i18n="mock.c1.name"></strong></div>
+              <div class="card-mini"><span class="ch ch--fb"></span><strong>Paula T.</strong></div>
+            </div>
+            <div class="pipe__col"><h4><span data-i18n="pipe.pay"></span> <em>1</em></h4>
+              <div class="card-mini"><span class="ch ch--fb"></span><strong data-i18n="mock.c3.name"></strong></div>
+            </div>
+            <div class="pipe__col pipe__col--won"><h4><span data-i18n="pipe.won"></span> <em>4</em></h4>
+              <div class="card-mini"><span class="ch ch--wa"></span><strong>Jorge V.</strong></div>
+              <div class="card-mini"><span class="ch ch--ig"></span><strong>Carla N.</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reportes -->
+        <div class="tour__panel" role="tabpanel" id="panel-rep" aria-labelledby="tab-rep" hidden>
+          <p class="tour__caption" data-i18n="tour.c4"></p>
+          <div class="report" aria-hidden="true">
+            <div class="kpis">
+              <div class="kpi"><small data-i18n="rep.frt"></small><strong>38 s</strong></div>
+              <div class="kpi"><small data-i18n="rep.open"></small><strong>12</strong></div>
+              <div class="kpi"><small data-i18n="rep.ai"></small><strong>64%</strong></div>
+            </div>
+            <div class="bars">
+              <small data-i18n="rep.week"></small>
+              <div class="bars__row">
+                <span style="--h:48%"><i data-i18n="rep.d1"></i></span>
+                <span style="--h:62%"><i data-i18n="rep.d2"></i></span>
+                <span style="--h:55%"><i data-i18n="rep.d3"></i></span>
+                <span style="--h:78%"><i data-i18n="rep.d4"></i></span>
+                <span style="--h:90%"><i data-i18n="rep.d5"></i></span>
+                <span style="--h:70%"><i data-i18n="rep.d6"></i></span>
+                <span style="--h:36%"><i data-i18n="rep.d7"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sample" data-i18n="mock.sample"></p>
+    </div>
+
+    <!-- 4. Canales (en lugar de logos de clientes, hasta tener casos reales) -->
+    <div class="channels reveal">
+      <p class="channels__title" data-i18n="channels.title"></p>
+      <ul class="channels__list">
+        <li><span class="ch ch--wa"></span>WhatsApp</li>
+        <li><span class="ch ch--ig"></span>Instagram</li>
+        <li><span class="ch ch--fb"></span>Messenger</li>
+        <li><span class="ch ch--tt"></span>TikTok</li>
+        <li><span class="ch ch--mail"></span><span data-i18n="channels.email"></span></li>
+        <li><span class="ch ch--web"></span><span data-i18n="channels.web"></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Dolor: tarjeta partida (visual + lista) -->
+<section class="section" id="product">
+  <div class="container">
+    <div class="split reveal">
+      <div class="split__visual" aria-hidden="true">
+        <div class="chaos">
+          <span class="chaos__tile chaos__tile--wa" style="--x:14%;--y:12%"><svg class="ic"><use href="#i-msg"/></svg><b>128</b></span>
+          <span class="chaos__tile chaos__tile--ig" style="--x:64%;--y:20%"><svg class="ic"><use href="#i-camera"/></svg><b>87</b></span>
+          <span class="chaos__tile chaos__tile--fb" style="--x:6%;--y:52%"><svg class="ic"><use href="#i-msg"/></svg><b>54</b></span>
+          <span class="chaos__tile chaos__tile--mail" style="--x:70%;--y:56%"><svg class="ic"><use href="#i-mail"/></svg><b>33</b></span>
+          <span class="chaos__tile chaos__tile--tt" style="--x:40%;--y:74%"><svg class="ic"><use href="#i-music"/></svg><b>19</b></span>
+          <div class="chaos__phone">
+            <div class="chaos__notif"><span class="ch ch--wa"></span><span data-i18n="pain.n1"></span></div>
+            <div class="chaos__notif"><span class="ch ch--ig"></span><span data-i18n="pain.n2"></span></div>
+            <div class="chaos__notif"><span class="ch ch--mail"></span><span data-i18n="pain.n3"></span></div>
+            <div class="chaos__notif chaos__notif--miss"><svg class="ic ic--xs"><use href="#i-phone"/></svg><span data-i18n="pain.n4"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="split__copy">
+        <h2 data-i18n="pain.title"></h2>
+        <ul class="pains">
+          <li><svg class="ic"><use href="#i-shuffle"/></svg><p><strong data-i18n="pain.1.t"></strong> <span data-i18n="pain.1.d"></span></p></li>
+          <li><svg class="ic"><use href="#i-userx"/></svg><p><strong data-i18n="pain.2.t"></strong> <span data-i18n="pain.2.d"></span></p></li>
+          <li><svg class="ic"><use href="#i-clock"/></svg><p><strong data-i18n="pain.3.t"></strong> <span data-i18n="pain.3.d"></span></p></li>
+          <li><svg class="ic"><use href="#i-eyeoff"/></svg><p><strong data-i18n="pain.4.t"></strong> <span data-i18n="pain.4.d"></span></p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Resultados: contenedor bento (capacidades; reemplazar por casos reales con cifras cuando existan) -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="bento-wrap reveal">
+      <div class="section__head section__head--center">
+        <h2 data-i18n="out.title"></h2>
+        <p class="lead" data-i18n="out.sub"></p>
+      </div>
+      <div class="bento">
+        <div class="bento__card bento__card--tall">
+          <div class="bento__visual" aria-hidden="true">
+            <p class="bubble bubble--in" data-i18n="out.v.u"></p>
+            <p class="bubble bubble--ai"><b><svg class="ic ic--xs"><use href="#i-bot"/></svg> <span data-i18n="mock.ai"></span></b><span data-i18n="out.v.a"></span></p>
+            <span class="bento__time">03:12</span>
+          </div>
+          <strong data-i18n="out.1.k"></strong><p data-i18n="out.1.d"></p>
+        </div>
+        <div class="bento__card"><strong data-i18n="out.2.k"></strong><p data-i18n="out.2.d"></p></div>
+        <div class="bento__card"><strong data-i18n="out.3.k"></strong><p data-i18n="out.3.d"></p></div>
+        <div class="bento__card bento__card--wide">
+          <div><strong data-i18n="out.4.k"></strong><p data-i18n="out.4.d"></p></div>
+          <div class="bento__live" aria-hidden="true">
+            <span><i class="dot dot--ok"></i><span data-i18n="out.live1"></span></span>
+            <span><i class="dot dot--hot"></i><span data-i18n="out.live2"></span></span>
+          </div>
+        </div>
+      </div>
+
+      <!--
+        7. TESTIMONIOS — desactivados a propósito: no hay clientes reales del
+        CRM todavía. En respond.io van dentro de este mismo contenedor, debajo
+        de las tarjetas. Cuando haya testimonios con nombre, cargo y permiso,
+        descomentar y completar (agregar las claves a js/i18n.js):
+
+        <div class="quotes">
+          <figure class="quote">
+            <blockquote data-i18n="quote.1.text"></blockquote>
+            <figcaption><strong>Nombre Apellido</strong> · <span data-i18n="quote.1.role"></span></figcaption>
+          </figure>
+        </div>
+      -->
+    </div>
+  </div>
+</section>
+
+<!-- 8. Funciones: scroll fijo (texto cambia, visual queda) -->
+<section class="section section--flush" id="features">
+  <div class="container">
+    <div class="section__head section__head--center reveal">
+      <p class="eyebrow" data-i18n="feat.eyebrow"></p>
+      <h2 data-i18n="feat.title"></h2>
+    </div>
+  </div>
+  <div class="fs" id="fs">
+    <div class="fs__stage">
+      <div class="container fs__inner">
+        <ol class="fs__progress" aria-hidden="true"><li class="is-active"></li><li></li><li></li></ol>
+
+        <article class="fs__item is-active" data-step="0">
+          <div class="fs__copy">
+            <span class="feature__icon"><svg class="ic"><use href="#i-msg"/></svg></span>
+            <h3 data-i18n="feat.1.t"></h3>
+            <p data-i18n="feat.1.d"></p>
+            <ul class="checks">
+              <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="feat.1.b1"></span></li>
+              <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="feat.1.b2"></span></li>
+              <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="feat.1.b3"></span></li>
+            </ul>
+          </div>
+          <div class="fs__visual" aria-hidden="true">
+            <div class="panel">
+              <div class="convo is-active"><span class="avatar">MG</span><div><strong data-i18n="mock.c1.name"></strong><small data-i18n="mock.c1.msg"></small></div><span class="ch ch--wa"></span></div>
+              <div class="convo"><span class="avatar">DR</span><div><strong data-i18n="mock.c2.name"></strong><small data-i18n="mock.c2.msg"></small></div><span class="ch ch--ig"></span></div>
+              <div class="convo"><span class="avatar">SL</span><div><strong data-i18n="mock.c3.name"></strong><small data-i18n="mock.c3.msg"></small></div><span class="ch ch--fb"></span></div>
+              <div class="convo"><span class="avatar">AP</span><div><strong data-i18n="mock.c4.name"></strong><small data-i18n="mock.c4.msg"></small></div><span class="ch ch--tt"></span></div>
+              <p class="panel__note"><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="feat.1.note"></span></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="fs__item" data-step="1">
+          <div class="fs__copy">
+            <span class="feature__icon"><svg class="ic"><use href="#i-bot"/></svg></span>
+            <h3 data-i18n="feat.2.t"></h3>
+            <p data-i18n="feat.2.d"></p>
+            <ul class="checks">
+              <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="feat.2.b1"></span></li>
+              <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="feat.2.b2"></span></li>
+              <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="feat.2.b3"></span></li>
+            </ul>
+          </div>
+          <div class="fs__visual" aria-hidden="true">
+            <div class="panel panel--chat">
+              <p class="bubble bubble--in" data-i18n="mock.chat.u1"></p>
+              <p class="bubble bubble--ai"><b><svg class="ic ic--xs"><use href="#i-bot"/></svg> <span data-i18n="mock.ai"></span></b><span data-i18n="mock.chat.a1"></span></p>
+              <p class="bubble bubble--in" data-i18n="mock.chat.u2"></p>
+              <p class="bubble bubble--ai"><b><svg class="ic ic--xs"><use href="#i-bot"/></svg> <span data-i18n="mock.ai"></span></b><span data-i18n="mock.chat.a2"></span></p>
+              <div class="panel__tags"><span class="tag tag--hot" data-i18n="mock.hot"></span><span class="tag" data-i18n="mock.assigned"></span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="fs__item" data-step="2">
+          <div class="fs__copy">
+            <span class="feature__icon"><svg class="ic"><use href="#i-chart"/></svg></span>
+            <h3 data-i18n="feat.3.t"></h3>
+            <p data-i18n="feat.3.d"></p>
+            <ul class="checks">
+              <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="feat.3.b1"></span></li>
+              <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="feat.3.b2"></span></li>
+              <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="feat.3.b3"></span></li>
+            </ul>
+          </div>
+          <div class="fs__visual" aria-hidden="true">
+            <div class="panel">
+              <div class="kpis">
+                <div class="kpi"><small data-i18n="rep.frt"></small><strong>38 s</strong></div>
+                <div class="kpi"><small data-i18n="rep.open"></small><strong>12</strong></div>
+                <div class="kpi"><small data-i18n="rep.ai"></small><strong>64%</strong></div>
+              </div>
+              <div class="team">
+                <div class="team__row"><span class="avatar">LC</span><span class="team__name">Laura C.</span><span class="team__bar" style="--w:82%"></span><em>41 s</em></div>
+                <div class="team__row"><span class="avatar">JM</span><span class="team__name">Javier M.</span><span class="team__bar" style="--w:64%"></span><em>1 m</em></div>
+                <div class="team__row"><span class="avatar">RA</span><span class="team__name">Rocío A.</span><span class="team__bar team__bar--warn" style="--w:30%"></span><em>6 m</em></div>
+              </div>
+            </div>
+            <p class="sample" data-i18n="mock.sample"></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Recorrido del cliente: 3 tarjetas con visual abajo -->
+<section class="section" id="journey">
+  <div class="container">
+    <div class="section__head section__head--center reveal">
+      <h2 data-i18n="journey.title"></h2>
+      <p class="lead" data-i18n="journey.sub"></p>
+    </div>
+    <ol class="journey">
+      <li class="step reveal">
+        <span class="step__num">01</span>
+        <h3 data-i18n="journey.1.t"></h3>
+        <p data-i18n="journey.1.d"></p>
+        <div class="step__visual" aria-hidden="true">
+          <div class="ad">
+            <div class="ad__img"><svg class="ic"><use href="#i-megaphone"/></svg></div>
+            <div class="ad__body"><small data-i18n="journey.ad.label"></small><span class="ad__btn"><span class="ch ch--wa"></span><span data-i18n="journey.ad.btn"></span></span></div>
+          </div>
+          <p class="bubble bubble--ai"><b><svg class="ic ic--xs"><use href="#i-bot"/></svg> <span data-i18n="mock.ai"></span></b><span data-i18n="journey.ad.reply"></span></p>
+        </div>
+      </li>
+      <li class="step reveal">
+        <span class="step__num">02</span>
+        <h3 data-i18n="journey.2.t"></h3>
+        <p data-i18n="journey.2.d"></p>
+        <div class="step__visual" aria-hidden="true">
+          <div class="stages">
+            <span class="chip chip--new" data-i18n="journey.s.new"></span>
+            <span class="chip chip--hot" data-i18n="journey.s.hot"></span>
+            <span class="chip chip--pay" data-i18n="journey.s.pay"></span>
+            <span class="chip chip--won" data-i18n="journey.s.won"></span>
+            <span class="chip chip--cold" data-i18n="journey.s.cold"></span>
+          </div>
+          <div class="card-mini is-lifted"><span class="ch ch--wa"></span><strong data-i18n="mock.c1.name"></strong><span class="tag tag--hot" data-i18n="mock.hot"></span></div>
+        </div>
+      </li>
+      <li class="step reveal">
+        <span class="step__num">03</span>
+        <h3 data-i18n="journey.3.t"></h3>
+        <p data-i18n="journey.3.d"></p>
+        <div class="step__visual" aria-hidden="true">
+          <div class="hub">
+            <span class="hub__core"><img src="assets/img/logo-hm-white.png" alt=""></span>
+            <div class="chips chips--center">
+              <span class="chip" data-i18n="journey.i.cal"></span>
+              <span class="chip" data-i18n="journey.i.sheets"></span>
+              <span class="chip" data-i18n="journey.i.forms"></span>
+              <span class="chip" data-i18n="journey.i.hooks"></span>
+              <span class="chip" data-i18n="journey.i.api"></span>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 10. Planes y precios (links de pago de Stripe en config.js → plans) -->
+<section class="section" id="planes">
+  <div class="container">
+    <div class="section__head section__head--center reveal">
+      <h2 data-i18n="plans.title"></h2>
+      <p class="lead" data-i18n="plans.sub"></p>
+    </div>
+    <div class="plans">
+      <article class="plan reveal">
+        <h3 class="plan__name" data-i18n="plans.starter.name"></h3>
+        <p class="plan__tag" data-i18n="plans.starter.tag"></p>
+        <p class="plan__price"><strong data-i18n="plans.starter.price"></strong><span data-i18n="plans.month"></span></p>
+        <ul class="plan__list">
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.starter.f1"></span></li>
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.starter.f2"></span></li>
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.starter.f3"></span></li>
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.starter.f4"></span></li>
+        </ul>
+        <a href="#" class="btn btn--outline plan__btn" data-plan="starter" data-i18n="plans.cta"></a>
+      </article>
+      <article class="plan reveal">
+        <h3 class="plan__name" data-i18n="plans.pro.name"></h3>
+        <p class="plan__tag" data-i18n="plans.pro.tag"></p>
+        <p class="plan__price"><strong data-i18n="plans.pro.price"></strong><span data-i18n="plans.month"></span></p>
+        <ul class="plan__list">
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.pro.f1"></span></li>
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.pro.f2"></span></li>
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.pro.f3"></span></li>
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.pro.f4"></span></li>
+        </ul>
+        <a href="#" class="btn btn--outline plan__btn" data-plan="pro" data-i18n="plans.cta"></a>
+      </article>
+      <article class="plan plan--featured reveal">
+        <span class="plan__badge" data-i18n="plans.business.badge"></span>
+        <h3 class="plan__name" data-i18n="plans.business.name"></h3>
+        <p class="plan__tag" data-i18n="plans.business.tag"></p>
+        <p class="plan__price"><strong data-i18n="plans.business.price"></strong><span data-i18n="plans.month"></span></p>
+        <ul class="plan__list">
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.business.f1"></span></li>
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.business.f2"></span></li>
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.business.f3"></span></li>
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.business.f4"></span></li>
+        </ul>
+        <a href="#" class="btn btn--primary plan__btn" data-plan="business" data-i18n="plans.cta"></a>
+      </article>
+      <article class="plan reveal">
+        <span class="plan__badge plan__badge--save" data-i18n="plans.partner.badge"></span>
+        <h3 class="plan__name" data-i18n="plans.partner.name"></h3>
+        <p class="plan__tag" data-i18n="plans.partner.tag"></p>
+        <p class="plan__price"><strong data-i18n="plans.partner.price"></strong><span data-i18n="plans.year"></span></p>
+        <ul class="plan__list">
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.partner.f1"></span></li>
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.partner.f2"></span></li>
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.partner.f3"></span></li>
+          <li><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="plans.partner.f4"></span></li>
+        </ul>
+        <a href="#" class="btn btn--outline plan__btn" data-plan="partner" data-i18n="plans.cta.year"></a>
+      </article>
+    </div>
+    <p class="plans__note reveal"><span data-i18n="plans.note"></span> <a href="#" data-cta="whatsapp" data-i18n="plans.note.link"></a></p>
+  </div>
+</section>
+
+<!-- 11. CTA final -->
+<section class="final" id="demo">
+  <div class="final__glow" aria-hidden="true"></div>
+  <div class="container final__inner reveal">
+    <h2 data-i18n="final.title"></h2>
+    <p class="lead" data-i18n="final.sub"></p>
+    <div class="cta-row cta-row--center">
+      <a href="#" class="btn btn--primary" data-cta="demo"><span data-i18n="final.cta1"></span> <svg class="ic ic--sm"><use href="#i-arrow"/></svg></a>
+      <a href="#" class="btn btn--primary" data-cta="signup" data-i18n="hero.signup" hidden></a>
+      <a href="#" class="btn btn--outline js-nosignup" data-cta="whatsapp" data-i18n="final.cta2"></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="brand">
+          <img src="assets/img/logo-hm-white.png" alt="" width="40" height="40">
+          <span class="brand__name" data-product></span>
+        </div>
+        <p data-i18n="footer.by"></p>
+        <p class="footer__tagline" data-i18n="footer.tagline"></p>
+      </div>
+      <div class="footer__col">
+        <h4 data-i18n="footer.product"></h4>
+        <a href="#tour" data-i18n="tour.t1"></a>
+        <a href="#features" data-i18n="tour.t2"></a>
+        <a href="#journey" data-i18n="tour.t3"></a>
+        <a href="#features" data-i18n="tour.t4"></a>
+      </div>
+      <div class="footer__col">
+        <h4 data-i18n="footer.company"></h4>
+        <a href="https://hypermedia-llc.com" target="_blank" rel="noopener">Hyper Media Group</a>
+        <a href="#" data-cta="demo" data-i18n="nav.demo"></a>
+        <a href="#" data-cta="whatsapp">WhatsApp</a>
+      </div>
+    </div>
+    <p class="footer__rights" data-i18n="footer.rights"></p>
+  </div>
+</footer>
+
+<!-- Botón flotante de chat (equivale al widget de chat de respond.io) -->
+<a href="#" class="wa-float" data-cta="whatsapp" data-i18n-aria="wa.float">
+  <svg class="ic"><use href="#i-msg"/></svg>
+</a>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

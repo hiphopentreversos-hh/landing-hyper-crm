@@ -1,0 +1,6 @@
+# Estado local de Netlify (ID del sitio vinculado): no se versiona.
+.netlify/
+# Capturas de pruebas con Playwright.
+.playwright-mcp/
+# Vercel CLI
+.vercel/
