@@ -7,12 +7,12 @@
        (no ejecutan JS). main.js los reemplaza según el idioma elegido.
        Al publicar la versión final en inglés, pasarlos a inglés. -->
   <title>Hyper CRM | Todas tus conversaciones con clientes en una sola bandeja</title>
-  <meta name="description" content="CRM con agentes de IA: responde WhatsApp, Instagram, Messenger, TikTok y correo desde una sola bandeja, califica leads 24/7 y pasa a tu equipo los compradores listos.">
+  <meta name="description" content="CRM con agentes de IA: responde WhatsApp, Instagram, Messenger, correo, chat web y llamadas desde una sola bandeja, califica leads 24/7 y pasa a tu equipo los compradores listos.">
   <meta name="theme-color" content="#050A30">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hyper CRM">
   <meta property="og:title" content="Hyper CRM | Todas tus conversaciones con clientes en una sola bandeja">
-  <meta property="og:description" content="CRM con agentes de IA: responde WhatsApp, Instagram, Messenger, TikTok y correo desde una sola bandeja, califica leads 24/7 y pasa a tu equipo los compradores listos.">
+  <meta property="og:description" content="CRM con agentes de IA: responde WhatsApp, Instagram, Messenger, correo, chat web y llamadas desde una sola bandeja, califica leads 24/7 y pasa a tu equipo los compradores listos.">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" href="assets/img/logo-hm-white.png">
   <link rel="preload" href="assets/fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
@@ -130,7 +130,7 @@
               <div class="convo is-active"><span class="avatar">MG</span><div><strong data-i18n="mock.c1.name"></strong><small data-i18n="mock.c1.msg"></small></div><span class="ch ch--wa"></span><em data-i18n="mock.now"></em></div>
               <div class="convo"><span class="avatar">DR</span><div><strong data-i18n="mock.c2.name"></strong><small data-i18n="mock.c2.msg"></small></div><span class="ch ch--ig"></span><em data-i18n="mock.min"></em></div>
               <div class="convo"><span class="avatar">SL</span><div><strong data-i18n="mock.c3.name"></strong><small data-i18n="mock.c3.msg"></small></div><span class="ch ch--fb"></span><em data-i18n="mock.hour"></em></div>
-              <div class="convo"><span class="avatar">AP</span><div><strong data-i18n="mock.c4.name"></strong><small data-i18n="mock.c4.msg"></small></div><span class="ch ch--tt"></span><em data-i18n="mock.hour"></em></div>
+              <div class="convo"><span class="avatar">AP</span><div><strong data-i18n="mock.c4.name"></strong><small data-i18n="mock.c4.msg"></small></div><span class="ch ch--web"></span><em data-i18n="mock.hour"></em></div>
             </aside>
             <div class="chat">
               <div class="chat__head">
@@ -191,7 +191,7 @@
           <div class="pipe" aria-hidden="true">
             <div class="pipe__col"><h4><span data-i18n="pipe.new"></span> <em>3</em></h4>
               <div class="card-mini"><span class="ch ch--ig"></span><strong data-i18n="mock.c2.name"></strong></div>
-              <div class="card-mini"><span class="ch ch--tt"></span><strong data-i18n="mock.c4.name"></strong></div>
+              <div class="card-mini"><span class="ch ch--web"></span><strong data-i18n="mock.c4.name"></strong></div>
               <div class="card-mini"><span class="ch ch--wa"></span><strong>Luis M.</strong></div>
             </div>
             <div class="pipe__col pipe__col--hot"><h4><span data-i18n="pipe.hot"></span> <em>2</em></h4>
@@ -242,9 +242,10 @@
         <li><span class="ch ch--wa"></span>WhatsApp</li>
         <li><span class="ch ch--ig"></span>Instagram</li>
         <li><span class="ch ch--fb"></span>Messenger</li>
-        <li><span class="ch ch--tt"></span>TikTok</li>
+        <li><span class="ch ch--li"></span>LinkedIn</li>
         <li><span class="ch ch--mail"></span><span data-i18n="channels.email"></span></li>
         <li><span class="ch ch--web"></span><span data-i18n="channels.web"></span></li>
+        <li><span class="ch ch--tel"></span><span data-i18n="channels.phone"></span></li>
       </ul>
     </div>
   </div>
@@ -260,7 +261,7 @@
           <span class="chaos__tile chaos__tile--ig" style="--x:64%;--y:20%"><svg class="ic"><use href="#i-camera"/></svg><b>87</b></span>
           <span class="chaos__tile chaos__tile--fb" style="--x:6%;--y:52%"><svg class="ic"><use href="#i-msg"/></svg><b>54</b></span>
           <span class="chaos__tile chaos__tile--mail" style="--x:70%;--y:56%"><svg class="ic"><use href="#i-mail"/></svg><b>33</b></span>
-          <span class="chaos__tile chaos__tile--tt" style="--x:40%;--y:74%"><svg class="ic"><use href="#i-music"/></svg><b>19</b></span>
+          <span class="chaos__tile chaos__tile--tel" style="--x:40%;--y:74%"><svg class="ic"><use href="#i-phone"/></svg><b>19</b></span>
           <div class="chaos__phone">
             <div class="chaos__notif"><span class="ch ch--wa"></span><span data-i18n="pain.n1"></span></div>
             <div class="chaos__notif"><span class="ch ch--ig"></span><span data-i18n="pain.n2"></span></div>
@@ -356,7 +357,7 @@
               <div class="convo is-active"><span class="avatar">MG</span><div><strong data-i18n="mock.c1.name"></strong><small data-i18n="mock.c1.msg"></small></div><span class="ch ch--wa"></span></div>
               <div class="convo"><span class="avatar">DR</span><div><strong data-i18n="mock.c2.name"></strong><small data-i18n="mock.c2.msg"></small></div><span class="ch ch--ig"></span></div>
               <div class="convo"><span class="avatar">SL</span><div><strong data-i18n="mock.c3.name"></strong><small data-i18n="mock.c3.msg"></small></div><span class="ch ch--fb"></span></div>
-              <div class="convo"><span class="avatar">AP</span><div><strong data-i18n="mock.c4.name"></strong><small data-i18n="mock.c4.msg"></small></div><span class="ch ch--tt"></span></div>
+              <div class="convo"><span class="avatar">AP</span><div><strong data-i18n="mock.c4.name"></strong><small data-i18n="mock.c4.msg"></small></div><span class="ch ch--web"></span></div>
               <p class="panel__note"><svg class="ic ic--xs"><use href="#i-check"/></svg><span data-i18n="feat.1.note"></span></p>
             </div>
           </div>
@@ -460,8 +461,8 @@
             <span class="hub__core"><img src="assets/img/logo-hm-white.png" alt=""></span>
             <div class="chips chips--center">
               <span class="chip" data-i18n="journey.i.cal"></span>
-              <span class="chip" data-i18n="journey.i.sheets"></span>
-              <span class="chip" data-i18n="journey.i.forms"></span>
+              <span class="chip">n8n</span>
+              <span class="chip">MCP</span>
               <span class="chip" data-i18n="journey.i.hooks"></span>
               <span class="chip" data-i18n="journey.i.api"></span>
             </div>
@@ -531,6 +532,7 @@
         <a href="#" class="btn btn--outline plan__btn" data-plan="partner" data-i18n="plans.cta.year"></a>
       </article>
     </div>
+    <p class="plans__note reveal"><span data-i18n="plans.packs"></span></p>
     <p class="plans__note reveal"><span data-i18n="plans.note"></span> <a href="#" data-cta="whatsapp" data-i18n="plans.note.link"></a></p>
   </div>
 </section>

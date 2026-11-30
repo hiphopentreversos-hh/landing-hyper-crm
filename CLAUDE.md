@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Qué es
 
 Landing del **CRM propio de Hyper Media Group** (producto SaaS: bandeja
-unificada de WhatsApp/Instagram/Messenger/TikTok/correo + agentes de IA que
+unificada de WhatsApp/Instagram/Messenger/correo/chat web/LinkedIn + llamadas con IA + agentes de IA que
 califican leads + embudo + reportes). Es producción, no wiki: no forma parte
 de la oferta de servicios de `../wiki/oferta/escalera-de-valor.md` (ahí el
 CRM solo aparece como parte del Step 03).
@@ -112,12 +112,15 @@ Omitido a propósito: la sección de G2, porque no hay reseñas propias.
 - Nombre comercial del producto (hoy "Hyper CRM", nombre de trabajo) →
   `js/config.js`.
 - URL de demo y link de WhatsApp → `js/config.js` (hoy apuntan a `#demo`).
-- Confirmar que el producto realmente tiene lo que dice la landing:
-  canales (incluido TikTok y correo), integraciones (calendario, hojas de
-  cálculo, formularios, webhooks, API) e implementación guiada por el
-  equipo.
+- ~~Confirmar que el producto tiene lo que dice la landing~~ — revisado
+  contra el CRM real el 2026-11-30: **TikTok no existe** (se sacó; en su
+  lugar LinkedIn y Llamadas), integraciones reales = Google Calendar, n8n,
+  webhooks, API y MCP (se sacaron "hojas de cálculo" y "formularios"),
+  agenda desde Pro, voz solo Business (tope 10 min por llamada), IA
+  incluida en todos los planes, paquetes +500 conv US$40 / +100 min US$30
+  / +1.000 min US$250 (se compran desde el CRM, no desde la landing).
 - Casos reales con cifras y testimonios para reemplazar la sección "El
   cambio" y activar la de testimonios.
 - Prueba gratis: hoy la landing no la menciona.
-- Links de pago de Stripe de los 4 planes → `plans` en `js/config.js`
-  (la sección de precios ya está hecha, faltan los links).
+- ~~Links de pago de Stripe de los 4 planes~~ — cargados el 2026-11-30.
+  Starter confirmado en Stripe: US$59/mes.

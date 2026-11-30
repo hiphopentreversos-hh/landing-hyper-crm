@@ -17,14 +17,14 @@ window.CRM_CONFIG = {
 
   // Links de pago de Stripe de cada plan (Payment Links, formato
   // https://buy.stripe.com/...). Cada botón de la sección "Planes" lleva a
-  // su link; si uno está vacío, ese botón lleva a la demo — PENDIENTE.
+  // su link; si uno está vacío, ese botón lleva a la demo. Cargados 2026-11-30.
   // Starter, Pro y Business: el link debe incluir también la instalación de
   // US$300 (producto puntual). Partner ya la trae incluida.
   plans: {
-    starter: "",  // US$59/mes
-    pro: "",      // US$159/mes
-    business: "", // US$299/mes
-    partner: "",  // US$2.999/año
+    starter: "https://buy.stripe.com/5kQ5kwe4Ic8n19S9Lq8Vi0O",  // US$59/mes
+    pro: "https://buy.stripe.com/5kQ5kwd0E6O3bOw4r68Vi0P",      // US$159/mes
+    business: "https://buy.stripe.com/28E5kwf8Mfkz2dW7Di8Vi0Q", // US$299/mes
+    partner: "https://buy.stripe.com/dRm8wI5yc0pFg4M5va8Vi0R",  // US$2.999/año
   },
 
   // Con algún plan cargado (y signupUrl vacío), los botones del menú, del
